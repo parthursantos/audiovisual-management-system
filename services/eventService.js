@@ -42,7 +42,7 @@ const createRequest = async (data, userId) => {
 };
 
 const mineRequest = async (userId) => {
-  const event = await Event.find({ userId });
+  const event = await Event.find({ userId: userId });
 
   if (!event) {
     const error = new Error("Usuário sem nenhuma solicitação. ");
@@ -54,13 +54,102 @@ const mineRequest = async (userId) => {
 };
 
 const getRequests = async () => {
-  console.log("chegou")
-  return Event.find()
-  .populate("userId")
-}
+  return Event.find().populate("userId");
+};
+
+const getById = async (id) => {
+  const event = await Event.findById(id);
+
+  if (!event) {
+    const error = new Error("Evento não encontrado. ");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return event;
+};
+
+const getEventByType = async (tipoEvento) => {
+  const event = await Event.find({ tipoEvento });
+
+  if (!event) {
+    const error = new Error("Nenhum evento desse tipo encontrado. ");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return event;
+};
+
+const updateRequest = async (id, data) => {
+  const { dataAgendamento, userId, tipoEvento, horario, orcamento } = data;
+
+  const event = await Event.findByIdAndUpdate(id, data, {
+    new: true,
+    runValidators: true,
+  });
+
+  if (!event) {
+    const error = new Error("Id do evento não foi encontrado ");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return event;
+};
+
+// const updateBudget = async (id, data) => {
+//   const event = await Event.findByIdAndUpdate(id, data, {
+//     new: true,
+//     runValidators: true,
+//   });
+
+//   if (!event) {
+//     const error = new Error("Id do orçamento não encontrado ");
+//     error.statusCode = 400;
+//     throw error;
+//   }
+
+//   return event;
+// };
+
+const updateEventStatus = async (id, data) => {
+  const { statusRequest } = data;
+
+  const event = await Event.findByIdAndUpdate(id, data, {
+    new: true,
+    runValidators: true,
+  });
+
+  if (!event) {
+    const error = new Error("Id do evento não foi encontrado ");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return event;
+};
+
+const deleteRequest = async (id) => {
+  const event = await Event.findByIdAndDelete(id);
+
+  if (!event) {
+    const error = new Error("Id do evento não foi encontrado ");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return event;
+};
 
 export default {
   createRequest,
   mineRequest,
-  getRequests
+  getRequests,
+  getById,
+  getEventByType,
+  updateRequest,
+  // updateBudget,
+  updateEventStatus,
+  deleteRequest,
 };
