@@ -12,6 +12,6 @@ router.post("/", authMiddleware, eventController.createRequest)
 
 router.get("/mine", authMiddleware, eventController.mineRequest)
 
-router.get("/", authMiddleware, adminMiddleware, eventController.getRequests)
+router.get("/", authMiddleware, adminMiddleware,  eventController.getRequests)
 
 export default router;

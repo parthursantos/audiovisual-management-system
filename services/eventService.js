@@ -53,7 +53,14 @@ const mineRequest = async (userId) => {
   return event;
 };
 
+const getRequests = async () => {
+  console.log("chegou")
+  return Event.find()
+  .populate("userId")
+}
+
 export default {
   createRequest,
   mineRequest,
+  getRequests
 };

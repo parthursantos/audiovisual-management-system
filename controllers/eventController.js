@@ -28,12 +28,22 @@ const mineRequest = async (req, res, next) => {
 };
 
 const getRequests = async (req, res, next) => {
+  console.log("foi")
   try {
-    const event = await 
+    console.log("foi")
+    const event = await eventService.getRequests();
+
+    res.status(200).json({
+      message: "Todas as solicitações registradas: ",
+      data: event,
+    });
+  } catch (error) {
+    next(error);
   }
-}
+};
 
 export default {
   createRequest,
   mineRequest,
+  getRequests,
 };

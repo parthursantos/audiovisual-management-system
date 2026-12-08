@@ -12,6 +12,6 @@
 
     router.put("/me", authMiddleware, userController.updateMe)
 
-    router.get("/", authMiddleware, adminMiddleware, userController.getUsers)
+    router.get("/", authMiddleware, userController.getUsers)
 
     export default router
