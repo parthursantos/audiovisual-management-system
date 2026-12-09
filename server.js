@@ -10,6 +10,8 @@ import authRoutes from "./routes/authRoutes.js";
 
 import userRoutes from "./routes/userRoutes.js";
 
+import schedulingRoutes from "./routes/schedulingRoutes.js";
+
 dotenv.config();
 
 const app = express();
@@ -31,6 +33,8 @@ app.use("/users", userRoutes);
 app.use("/auth", authRoutes);
 
 app.use("/events", eventRoutes);
+
+app.use("/scheduling", schedulingRoutes)
 
 app.use((error, req, res, next) => {
   console.log(error.message);
