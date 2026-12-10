@@ -29,6 +29,11 @@ const EventSchema = new mongoose.Schema(
       enum: ["pending","accepted","rejected"], 
       default: "pending",
     },
+    statusScheduling: {
+      type: String,
+      enum: ["pending","approved","in_progess","completed"], 
+      default: "pending",
+    }
   },
   {
     collection: "events",

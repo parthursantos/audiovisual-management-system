@@ -29,7 +29,74 @@ const getSchedulings = async (req, res, next) => {
   }
 };
 
+const getMineSchedulings = async (req, res, next) => {
+  try {
+    const scheduling = await schedulingService.getMineSchedulings(req.user.id);
+
+    res.status(200).json({
+      message: "Informações do seu agendamento: ",
+      data: scheduling,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getSchedulingById = async (req, res, next) => {
+  try {
+    const scheduling = await schedulingService.getSchedulingById(req.params.id);
+
+    res.status(200).json({
+      message: "Descrição desse agendamento: ",
+      data: scheduling,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// const getByMonth = async (req, res, next) => {
+//     try {
+//         const scheduling = await schedulingService.getByMonth(req.params.)
+//     } catch (error) {
+//         next(error)
+//     }
+// }
+
+const countSchedulings = async (req, res, next) => {
+  try {
+    const scheduling = await schedulingService.countSchedulings();
+
+    res.status(200).json({
+      message: "Quantidade de agendamentos já confirmados: ",
+      data: scheduling,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const updateScheduling = async (req, res, next) => {
+  try {
+    const scheduling = await schedulingService.updateScheduling(
+      req.params.id,
+      req.body,
+    );
+
+    res.status(200).json({
+      message: "Agendamento foi atualizado com êxito! ",
+      data: scheduling,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export default {
   createScheduling,
-  getSchedulings
+  getSchedulings,
+  getMineSchedulings,
+  getSchedulingById,
+  countSchedulings,
+  updateScheduling,
 };
