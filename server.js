@@ -14,6 +14,8 @@ import schedulingRoutes from "./routes/schedulingRoutes.js";
 
 import reviewRoutes from "./routes/reviewRoutes.js";
 
+import surnameRoutes from "./routes/surnameRoutes.js"
+
 dotenv.config();
 
 const app = express();
@@ -39,6 +41,8 @@ app.use("/events", eventRoutes);
 app.use("/scheduling", schedulingRoutes);
 
 app.use("/reviews", reviewRoutes);
+
+app.use("/surnames", surnameRoutes)
 
 app.use((error, req, res, next) => {
   console.log(error.message);

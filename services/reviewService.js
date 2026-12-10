@@ -3,7 +3,7 @@ import Review from "../models/Reviews.js";
 import Event from "../models/Event.js";
 
 import User from "../models/User.js";
-import eventService from "./eventService.js";
+
 
 const createReview = async (data, userId) => {
   const { avaliacao, nota, ativo } = data;

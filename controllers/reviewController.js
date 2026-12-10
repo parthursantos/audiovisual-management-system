@@ -1,4 +1,4 @@
-import { get } from "mongoose";
+
 import reviewService from "../services/reviewService.js";
 
 const createReview = async (req, res, next) => {
