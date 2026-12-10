@@ -12,6 +12,8 @@ import userRoutes from "./routes/userRoutes.js";
 
 import schedulingRoutes from "./routes/schedulingRoutes.js";
 
+import reviewRoutes from "./routes/reviewRoutes.js";
+
 dotenv.config();
 
 const app = express();
@@ -34,7 +36,9 @@ app.use("/auth", authRoutes);
 
 app.use("/events", eventRoutes);
 
-app.use("/scheduling", schedulingRoutes)
+app.use("/scheduling", schedulingRoutes);
+
+app.use("/reviews", reviewRoutes);
 
 app.use((error, req, res, next) => {
   console.log(error.message);

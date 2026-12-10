@@ -13,10 +13,7 @@ const getMe = async (req, res, next) => {
 
 const updateMe = async (req, res, next) => {
   try {
-    const user = await userService.updateMe(
-      req.user,
-      req.body
-    );
+    const user = await userService.updateMe(req.user, req.body);
 
     res.status(200).json({
       message: "Perfil atualizado com sucesso",

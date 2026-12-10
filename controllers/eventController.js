@@ -135,5 +135,5 @@ export default {
   updateRequest,
   // updateBudget,
   updateEventStatus,
-  deleteRequest
+  deleteRequest,
 };

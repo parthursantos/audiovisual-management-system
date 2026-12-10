@@ -14,11 +14,11 @@ const EventSchema = new mongoose.Schema(
     tipoEvento: {
       type: String,
       require: true,
-      trim: true
+      trim: true,
     },
     horario: {
       type: String,
-      require: true
+      require: true,
     },
     orcamento: {
       type: Number,
@@ -26,14 +26,14 @@ const EventSchema = new mongoose.Schema(
     },
     statusRequest: {
       type: String,
-      enum: ["pending","accepted","rejected"], 
+      enum: ["pending", "accepted", "rejected"],
       default: "pending",
     },
     statusScheduling: {
       type: String,
-      enum: ["pending","approved","in_progess","completed"], 
+      enum: ["pending", "approved", "in_progess", "completed"],
       default: "pending",
-    }
+    },
   },
   {
     collection: "events",

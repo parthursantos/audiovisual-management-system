@@ -5,7 +5,7 @@ const adminMiddleware = (req, res, next) => {
     });
   }
 
-  next;
+  next();
 };
 
 export default adminMiddleware;

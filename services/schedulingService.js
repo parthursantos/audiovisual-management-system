@@ -74,12 +74,37 @@ const countSchedulings = async () => {
 };
 
 const updateScheduling = async (id, data) => {
-  const { dataAgendamento, userId, tipoEvento, horario, orçamento };
+  const { dataAgendamento, userId, tipoEvento, horario, orçamento } = data;
 
   const scheduling = await Event.findByIdAndUpdate(id, data, {
     new: true,
     runValidators: true,
   });
+
+  if (!scheduling) {
+    const error = new Error("Id inválido");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return scheduling;
+};
+
+const updateStatusScheduling = async (id, data) => {
+  const { statusScheduling } = data;
+
+  const scheduling = await Event.findByIdAndUpdate(id, data, {
+    new: true,
+    runValidators: true,
+  });
+
+  if (!scheduling) {
+    const error = new Error("Id inválido");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return scheduling;
 };
 
 export default {
@@ -89,4 +114,5 @@ export default {
   getSchedulingById,
   countSchedulings,
   updateScheduling,
+  updateStatusScheduling,
 };

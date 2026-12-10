@@ -20,8 +20,8 @@ const UserSchema = new mongoose.Schema(
       select: false,
     },
     telefone: {
-        type: String,
-        trim: true,
+      type: String,
+      trim: true,
     },
     role: {
       type: String,
