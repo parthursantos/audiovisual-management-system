@@ -11,8 +11,12 @@ const router = express.Router();
 
 router.post("/", authMiddleware, adminMiddleware, surnameController.createSurname)
 
-router.get("/", authMiddleware,surnameController.getSurnames)
+router.get("/", surnameController.getSurnames)
 
-router.get("/:id", authMiddleware, surnameController.getSurnameById)
+router.get("/:id",  surnameController.getSurnameById)
+
+router.put("/:id", authMiddleware, adminMiddleware, surnameController.updateSurname)
+
+router.delete("/:id", authMiddleware, adminMiddleware, surnameController.deleteSurname)
 
 export default router;

@@ -10,7 +10,7 @@ const SurnameSchema = new mongoose.Schema(
       type: Number,
       require: true,
     },
-    Descricao: {
+    descricao: {
       type: String,
       require: true,
     },

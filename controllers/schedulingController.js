@@ -63,12 +63,38 @@ const getSchedulingById = async (req, res, next) => {
 //     }
 // }
 
-const countSchedulings = async (req, res, next) => {
+const countSchedulingsApproved = async (req, res, next) => {
   try {
-    const scheduling = await schedulingService.countSchedulings();
+    const scheduling = await schedulingService.countSchedulingsApproved();
 
     res.status(200).json({
       message: "Quantidade de agendamentos já confirmados: ",
+      data: scheduling,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const countSchedulingsInProgess = async (req, res, next) => {
+  try {
+    const scheduling = await schedulingService.countSchedulingsInProgess();
+
+    res.status(200).json({
+      message: "Quantidade de agendamentos que estão em progesso: ",
+      data: scheduling,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const countSchedulingsCompleted = async (req, res, next) => {
+  try {
+    const scheduling = await schedulingService.countSchedulingsCompleted();
+
+    res.status(200).json({
+      message: "Quantidade de agendamentos já completos: ",
       data: scheduling,
     });
   } catch (error) {
@@ -113,7 +139,9 @@ export default {
   getSchedulings,
   getMineSchedulings,
   getSchedulingById,
-  countSchedulings,
+  countSchedulingsApproved,
+  countSchedulingsInProgess,
+  countSchedulingsCompleted,
   updateScheduling,
   updateStatusScheduling,
 };

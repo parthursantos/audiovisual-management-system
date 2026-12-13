@@ -31,10 +31,24 @@ router.get(
 // router.get("/month", authMiddleware, schedulingController.getByMonth)
 
 router.get(
-  "/count/schedulings",
+  "/count/Approved",
   authMiddleware,
   adminMiddleware,
-  schedulingController.countSchedulings,
+  schedulingController.countSchedulingsApproved,
+);
+
+router.get(
+  "/count/InProgess",
+  authMiddleware,
+  adminMiddleware,
+  schedulingController.countSchedulingsInProgess,
+);
+
+router.get(
+  "/count/Completed",
+  authMiddleware,
+  adminMiddleware,
+  schedulingController.countSchedulingsCompleted,
 );
 
 router.put(

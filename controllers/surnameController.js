@@ -39,8 +39,36 @@ const getSurnameById = async ( req, res, next) => {
   }
 }
 
+const updateSurname = async (req,res,next) => {
+  try {
+    const surname = await surnameService.updateSurname(req.params.id, req.body)
+
+    res.status(200).json({
+      message: "Suas informações foram atualizadas com sucesso! ",
+      data: surname,
+    });
+  } catch (error) {
+    next(error)
+  }
+}
+
+const deleteSurname = async (req,res,next) => {
+  try {
+    const surname = await surnameService.deleteSurname(req.params.id, req.body)
+
+    res.status(200).json({
+      message: "Essa descrição foi deletada com sucesso. ",
+      data: surname,
+    });
+  } catch (error) {
+    next(error)
+  }
+}
+
 export default {
     createSurname,
     getSurnames,
     getSurnameById,
+    updateSurname,
+    deleteSurname
 };

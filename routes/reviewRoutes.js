@@ -10,9 +10,9 @@ const router = express.Router();
 
 router.post("/", authMiddleware, reviewController.createReview);
 
-router.get("/", authMiddleware, reviewController.getReviews)
+router.get("/",  reviewController.getReviews)
 
-router.get("/:id", authMiddleware, reviewController.getReviewById)
+router.get("/:id",  reviewController.getReviewById)
 
 router.put("/:id", authMiddleware, adminMiddleware, reviewController.updateReview)
 

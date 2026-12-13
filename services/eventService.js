@@ -98,20 +98,6 @@ const updateRequest = async (id, data) => {
   return event;
 };
 
-// const updateBudget = async (id, data) => {
-//   const event = await Event.findByIdAndUpdate(id, data, {
-//     new: true,
-//     runValidators: true,
-//   });
-
-//   if (!event) {
-//     const error = new Error("Id do orçamento não encontrado ");
-//     error.statusCode = 400;
-//     throw error;
-//   }
-
-//   return event;
-// };
 
 const updateEventStatus = async (id, data) => {
   const { statusRequest } = data;
@@ -149,7 +135,6 @@ export default {
   getById,
   getEventByType,
   updateRequest,
-  // updateBudget,
   updateEventStatus,
   deleteRequest,
 };

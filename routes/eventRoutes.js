@@ -14,7 +14,7 @@ router.get("/mine", authMiddleware, eventController.mineRequest);
 
 router.get("/", authMiddleware, adminMiddleware, eventController.getRequests);
 
-router.get("/:id/info", authMiddleware, eventController.getById);
+router.get("/:id/info", authMiddleware, adminMiddleware, eventController.getById);
 
 router.get(
   "/type/:types",

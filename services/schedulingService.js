@@ -69,8 +69,16 @@ const getSchedulingById = async (id) => {
   return scheduling;
 };
 
-const countSchedulings = async () => {
+const countSchedulingsApproved = async () => {
   return Event.countDocuments({ statusScheduling: "approved" });
+};
+
+const countSchedulingsInProgess = async () => {
+  return Event.countDocuments({ statusScheduling: "in_progess" });
+};
+
+const countSchedulingsCompleted = async () => {
+  return Event.countDocuments({ statusScheduling: "completed" });
 };
 
 const updateScheduling = async (id, data) => {
@@ -112,7 +120,9 @@ export default {
   getSchedulings,
   getMineSchedulings,
   getSchedulingById,
-  countSchedulings,
+  countSchedulingsApproved,
+  countSchedulingsInProgess,
+  countSchedulingsCompleted,
   updateScheduling,
   updateStatusScheduling,
 };
